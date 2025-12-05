@@ -1,106 +1,111 @@
 import { defineBackground } from 'wxt/utils/define-background';
 import type { MessageRequest, MessageResponse, ProfileData } from '../types/types';
 
-// Background script handles authenticated profile fetching
-// Extension context has access to cookies automatically
-
+// Background script handles profile fetching by opening profile pages in background tabs
 export default defineBackground(() => {
 
 async function fetchProfileDetails(handle: string): Promise<ProfileData> {
   const cleanHandle = handle.replace('@', '');
   const url = `https://x.com/${cleanHandle}`;
 
-  console.log(`[Mailbag Background] Fetching profile for ${cleanHandle}...`);
+  console.log(`[Mailbag Background] Opening profile in background tab: ${cleanHandle}`);
 
-  try {
-    // Extension context has access to cookies automatically
-    const response = await fetch(url, {
-      credentials: 'include', // Critical for authentication
-      headers: {
-        'User-Agent': navigator.userAgent,
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.5',
-        'Referer': 'https://x.com/',
-        'DNT': '1',
-        'Connection': 'keep-alive',
-        'Upgrade-Insecure-Requests': '1',
-        'Sec-Fetch-Dest': 'document',
-        'Sec-Fetch-Mode': 'navigate',
-        'Sec-Fetch-Site': 'same-origin',
-        'Sec-Fetch-User': '?1',
-        'Cache-Control': 'max-age=0'
+  return new Promise((resolve) => {
+    // Create a new tab in the background
+    chrome.tabs.create({ url, active: false }, (tab) => {
+      if (!tab.id) {
+        console.error('[Mailbag Background] Failed to create tab');
+        resolve({ followers: '', bio: '' });
+        return;
       }
+
+      const tabId = tab.id;
+
+      // Wait for the tab to finish loading
+      const listener = (updatedTabId: number, changeInfo: chrome.tabs.TabChangeInfo) => {
+        if (updatedTabId === tabId && changeInfo.status === 'complete') {
+          chrome.tabs.onUpdated.removeListener(listener);
+
+          // Execute script in the tab to extract profile data
+          chrome.scripting.executeScript({
+            target: { tabId },
+            func: () => {
+              // This function runs in the context of the profile page
+              let followers = '';
+              let bio = '';
+
+              // Extract follower count from the profile page
+              const followerLinks = document.querySelectorAll('a[href*="/followers"], a[href*="/verified_followers"]');
+              for (const link of followerLinks) {
+                const spans = link.querySelectorAll('span');
+                for (const span of spans) {
+                  const text = (span as HTMLElement).textContent?.trim() || '';
+                  if (/^[\d,\.]+[KMB]?$/.test(text)) {
+                    followers = text.replace(/,/g, '');
+                    break;
+                  }
+                }
+                if (followers) break;
+              }
+
+              // Extract bio - try multiple methods
+              let bioEl = document.querySelector('[data-testid="UserDescription"]');
+              if (bioEl) {
+                bio = (bioEl as HTMLElement).textContent?.trim() || '';
+              }
+              
+              // Fallback: try meta tag
+              if (!bio) {
+                const metaBio = document.querySelector('meta[property="og:description"]');
+                if (metaBio) {
+                  bio = metaBio.getAttribute('content') || '';
+                }
+              }
+              
+              // Fallback: try any element with bio/description text
+              if (!bio) {
+                const allDivs = document.querySelectorAll('div[dir="auto"]');
+                for (const div of allDivs) {
+                  const text = (div as HTMLElement).textContent?.trim() || '';
+                  if (text.length > 20 && text.length < 500 && !text.includes('Following') && !text.includes('Followers')) {
+                    bio = text;
+                    break;
+                  }
+                }
+              }
+
+              return { followers, bio };
+            }
+          }).then((results) => {
+            // Close the background tab
+            chrome.tabs.remove(tabId);
+
+            if (results && results[0] && results[0].result) {
+              console.log(`[Mailbag Background] ✓ Scraped profile for ${cleanHandle}:`, results[0].result);
+              resolve(results[0].result as ProfileData);
+            } else {
+              console.warn(`[Mailbag Background] ✗ No data extracted for ${cleanHandle}`);
+              resolve({ followers: '', bio: '' });
+            }
+          }).catch((error) => {
+            console.error(`[Mailbag Background] Error executing script for ${cleanHandle}:`, error);
+            chrome.tabs.remove(tabId);
+            resolve({ followers: '', bio: '' });
+          });
+        }
+      };
+
+      chrome.tabs.onUpdated.addListener(listener);
+
+      // Timeout after 15 seconds (increased for slow-loading profiles)
+      setTimeout(() => {
+        chrome.tabs.onUpdated.removeListener(listener);
+        chrome.tabs.remove(tabId);
+        console.warn(`[Mailbag Background] Timeout fetching ${cleanHandle}`);
+        resolve({ followers: '', bio: '' });
+      }, 15000);
     });
-
-    console.log(`[Mailbag Background] Response status: ${response.status} ${response.statusText}`);
-
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-    }
-
-    const html = await response.text();
-    console.log(`[Mailbag Background] HTML length: ${html.length} characters`);
-    
-    // Check if we got a valid page or a redirect/error page
-    if (html.length < 10000) {
-      console.warn(`[Mailbag Background] HTML seems too short (${html.length} chars) - might be blocked or redirected`);
-    }
-    
-    // Check for common Twitter blocking indicators
-    if (html.includes('Something went wrong') || html.includes('Try again') || html.includes('rate limit')) {
-      console.warn(`[Mailbag Background] Twitter may have blocked the request for ${cleanHandle}`);
-    }
-    
-    const result = parseProfileData(html, cleanHandle);
-    console.log(`[Mailbag Background] Parsed data for ${cleanHandle}:`, result);
-    
-    // If no data found, log the first 500 chars of HTML for debugging
-    if (!result.followers && !result.bio) {
-      console.warn(`[Mailbag Background] No data found for ${cleanHandle}. HTML preview:`, html.substring(0, 500));
-    }
-    
-    return result;
-  } catch (error) {
-    console.error(`[Mailbag Background] Error fetching profile for ${cleanHandle}:`, error);
-    return { followers: '', bio: '' };
-  }
-}
-
-function parseProfileData(html: string, handle: string): ProfileData {
-  // DOMParser is not available in service workers (Manifest V3 background scripts)
-  // We can only do regex-based extraction on raw HTML string
-  
-  let followers = '';
-  let bio = '';
-
-  // Extract from raw HTML using regex (DOMParser not available in service workers)
-  // Look for JSON data embedded in script tags
-  const userDataRegex = new RegExp(
-    `"screen_name":"${handle}"[\\s\\S]{0,10000}?"followers_count":(\\d+)`,
-    'i'
-  );
-  const match = html.match(userDataRegex);
-  
-  if (match) {
-    followers = match[1];
-    console.log(`[Mailbag Background] Found followers: ${followers}`);
-    
-    // Also extract bio
-    const bioRegex = new RegExp(
-      `"screen_name":"${handle}"[\\s\\S]{0,10000}?"description":"([^"]*(?:\\\\.[^"]*)*)"`,
-      'i'
-    );
-    const bioMatch = html.match(bioRegex);
-    if (bioMatch) {
-      try {
-        bio = JSON.parse(`"${bioMatch[1]}"`);
-      } catch {
-        bio = bioMatch[1];
-      }
-    }
-  }
-
-  return { followers, bio };
+  });
 }
 
   // Message handler for profile fetching requests

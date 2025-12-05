@@ -7,7 +7,7 @@ export default defineConfig({
     name: 'Mailbag Manager',
     description: 'Scrape Twitter/X mailbag threads and export questions to CSV/JSON',
     version: '2.0.0',
-    permissions: ['storage', 'downloads', 'tabs', 'webRequest'],
+    permissions: ['storage', 'downloads', 'tabs', 'scripting'],
     host_permissions: [
       '*://x.com/*',
       '*://twitter.com/*',

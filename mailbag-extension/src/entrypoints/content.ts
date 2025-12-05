@@ -3,7 +3,6 @@ import type { MessageResponse, ProfileData, Reply, ScrapedData } from '../types/
 import { ControlPanel } from '../lib/ui/panel';
 import { extractMainTweet } from '../lib/extractors/mainTweet';
 import { extractReplies } from '../lib/extractors/replies';
-import { extractProfileFromPageState } from '../lib/extractors/userInfo';
 import { autoScroll } from '../lib/autoScroll';
 import { downloadCSV, formatCSV } from '../lib/exporters/csvExporter';
 import { downloadJSON } from '../lib/exporters/jsonExporter';
@@ -103,37 +102,56 @@ async function startScraping(limit: number | null, fetchProfiles: boolean) {
   }
   scrapedData.replies = extractReplies(window.location.href, limit);
 
-  // Fetch Profile Details if enabled
+  // Fetch Profile Details if enabled - using parallel batches
   if (fetchProfiles && scrapedData.replies.length > 0) {
     if (panel) {
       panel.updateStatus(`Fetching profiles (${scrapedData.replies.length})...`);
     }
     
-    for (let i = 0; i < scrapedData.replies.length; i++) {
+    const BATCH_SIZE = 3; // Process 3-5 profiles at a time
+    const batches: Reply[][] = [];
+    
+    // Split replies into batches
+    for (let i = 0; i < scrapedData.replies.length; i += BATCH_SIZE) {
+      batches.push(scrapedData.replies.slice(i, i + BATCH_SIZE));
+    }
+    
+    let completed = 0;
+    
+    for (const batch of batches) {
       if (!isScraping) break; // Stop if user cancelled
       
-      const reply = scrapedData.replies[i];
-      if (panel) {
-        panel.updateFeed(`Fetching ${i + 1}/${scrapedData.replies.length}: ${reply.handle}`);
-      }
+      // Random jitter between batches (500-1500ms) to simulate real user
+      const jitter = 500 + Math.random() * 1000;
+      await new Promise(r => setTimeout(r, jitter));
       
-      // 1s delay to be polite and avoid rate limits
-      await new Promise(r => setTimeout(r, 1000));
-      
-      try {
-        // Extract from page state (Twitter embeds all user data in script tags)
-        const pageData = extractProfileFromPageState(reply.handle);
-        reply.profile.followers = pageData.followers || '';
-        reply.profile.bio = pageData.bio || '';
-        
-        if (pageData.followers || pageData.bio) {
-          console.log(`[Mailbag] ✓ Found profile data for ${reply.handle}: ${pageData.followers} followers`);
-        } else {
-          console.warn(`[Mailbag] ✗ No profile data in page state for ${reply.handle}`);
+      // Process batch in parallel
+      const promises = batch.map(async (reply) => {
+        if (panel) {
+          panel.updateFeed(`Fetching ${completed + 1}/${scrapedData.replies.length}: ${reply.handle}`);
         }
-      } catch (e) {
-        console.error(`[Mailbag] Error extracting profile for ${reply.handle}:`, e);
-      }
+        
+        // Small random delay per tab (0-300ms) to stagger opens
+        await new Promise(r => setTimeout(r, Math.random() * 300));
+        
+        try {
+          const details = await fetchProfileDetails(reply.handle);
+          reply.profile.followers = details.followers || '';
+          reply.profile.bio = details.bio || '';
+          
+          if (details.followers || details.bio) {
+            console.log(`[Mailbag] ✓ Scraped profile for ${reply.handle}: ${details.followers} followers`);
+          } else {
+            console.warn(`[Mailbag] ✗ No profile data scraped for ${reply.handle}`);
+          }
+        } catch (e) {
+          console.error(`[Mailbag] Error scraping profile for ${reply.handle}:`, e);
+        }
+        
+        completed++;
+      });
+      
+      await Promise.all(promises);
     }
   }
 
