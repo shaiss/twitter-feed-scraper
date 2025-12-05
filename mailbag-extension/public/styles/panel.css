@@ -1,0 +1,180 @@
+/* Glassmorphism styles for Mailbag Manager panel */
+#mailbag-manager-panel {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 10000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.mailbag-panel-container {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 280px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  color: #e7e9ea;
+}
+
+.mailbag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  cursor: move;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mailbag-status {
+  background: rgba(29, 155, 240, 0.1);
+  color: #1d9bf0;
+  font-size: 13px;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mailbag-feed {
+  font-size: 11px;
+  color: #71767a;
+  margin-bottom: 16px;
+  min-height: 16px;
+  padding: 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.mailbag-btn {
+  border: none;
+  border-radius: 9999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.2s;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mailbag-btn.primary {
+  background: #e7e9ea;
+  color: #0f1419;
+}
+
+.mailbag-btn.primary:hover {
+  background: #d7dbdc;
+}
+
+.mailbag-btn.danger {
+  background: #f4212e;
+  color: white;
+}
+
+.mailbag-btn.danger:hover {
+  background: #dc1e29;
+}
+
+.mailbag-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e7e9ea;
+}
+
+.mailbag-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.mailbag-btn.outline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #e7e9ea;
+}
+
+.mailbag-btn.outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mailbag-btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.mailbag-minimized {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  transition: transform 0.2s;
+}
+
+.mailbag-minimized:hover {
+  transform: scale(1.1);
+}
+
+.mailbag-options {
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.mailbag-option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.mailbag-option-row label {
+  color: #e7e9ea;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mailbag-input {
+  width: 70px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: white;
+  padding: 6px 8px;
+  font-size: 13px;
+  text-align: center;
+  outline: none;
+}
+
+.mailbag-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #1d9bf0;
+}
+
+.mailbag-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mailbag-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+

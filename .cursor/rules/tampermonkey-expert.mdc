@@ -1,0 +1,34 @@
+---
+description: Expert guidance for Tampermonkey and Userscript development
+globs: **/*.user.js, **/*.user.ts
+---
+
+# Tampermonkey / Userscript Development Rules
+
+1.  **Metadata Block is Critical**: Always maintain a complete and accurate `// ==UserScript==` block.
+    *   Include `@name`, `@namespace`, `@version`, `@description`, `@author`, and `@match`.
+    *   Use `@grant` for any GM_ API usage (`GM_setClipboard`, `GM_xmlhttpRequest`, `GM_download`, etc.). If no GM_ APIs are used, explicitly set `@grant none`.
+    *   Prefer `@run-at document-idle` for better performance and DOM availability unless `document-start` is strictly required.
+
+2.  **Use Modern JavaScript (ES6+)**: Userscripts run in modern browsers. Use `const`/`let`, async/await, template literals, and arrow functions.
+    *   Wrap the entire script in an IIFE `(function() { 'use strict'; ... })();` to avoid polluting the global namespace.
+
+3.  **DOM Interaction**:
+    *   Use `MutationObserver` for dynamic sites (SPA like Twitter/YouTube) where elements appear after page load. `window.onload` is rarely sufficient.
+    *   Always check if an element exists before interacting (`element?.querySelector(...)`).
+    *   Use specific selectors (e.g., `data-testid` attributes) over generic classes when possible, as classes are often obfuscated/unstable on modern sites.
+
+4.  **Safety & Security**:
+    *   Avoid `unsafeWindow` unless absolutely necessary.
+    *   Sanitize any data fetched from external sources before inserting it into the DOM (avoid `innerHTML` with untrusted data).
+    *   Be mindful of rate limits when using `GM_xmlhttpRequest` in loops. Add delays (e.g., `setTimeout`) between background requests to prevent the user from getting IP-blocked.
+
+5.  **UI Injection**:
+    *   Create a container div for your UI (e.g., `#my-script-panel`) and append it to `document.body`.
+    *   Use inline styles or inject a `<style>` block for CSS to prevent conflicts with the page's styles.
+    *   Ensure your UI has a high `z-index` (e.g., `10000`) to sit above site content.
+    *   Add drag-and-drop functionality if the panel might obscure important content.
+
+6.  **Debugging**:
+    *   Use descriptive `console.log` prefixes (e.g., `[MyScript] Found element...`) to filter logs easily.
+    *   Handle errors gracefully, especially in network requests and DOM queries.

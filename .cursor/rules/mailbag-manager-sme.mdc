@@ -1,0 +1,30 @@
+---
+description: Specific development guidelines for the Mailbag Manager project
+globs: **/mailbag-scraper.user.js, **/twitter-feed-scraper/**
+---
+
+# Mailbag Manager Project Rules
+
+1.  **Target Platform**: This project specifically scrapes **X.com (Twitter)**.
+    *   Twitter is a React Single Page Application (SPA). The DOM is highly dynamic and class names are obfuscated (e.g., `css-175oi2r`).
+    *   **Primary Selector Strategy**: ALWAYS prioritize `data-testid` attributes (e.g., `article[data-testid="tweet"]`, `div[data-testid="User-Name"]`). These are the most stable identifiers.
+    *   **State Extraction**: Prefer parsing `window.__INITIAL_STATE__` or other JSON data blobs embedded in the HTML for accurate data (like follower counts) rather than scraping text from the UI, which can be personalized/localized or hard to parse.
+
+2.  **Scraping Logic**:
+    *   **Main Tweet vs. Replies**: The scraper must distinguish between the primary "Mailbag" post (first tweet) and the Q&A replies.
+    *   **Lazy Loading**: Twitter uses infinite scroll. The script must implement an `autoScroll` function to trigger loading of all replies before extraction.
+    *   **Background Data**: User profile details (Followers, Bio) are not always available in the reply card. Fetch these via `GM_xmlhttpRequest` to the user's profile URL (`https://x.com/username`), but **strictly rate-limit** these requests (e.g., 1s delay) to protect the user's account.
+
+3.  **Data Integrity**:
+    *   **Handle Extraction**: Twitter nests display names and handles in complex structures. Use robust parsing logic (checking for `@` prefix) to separate them.
+    *   **Ad Filtering**: Explicitly filter out Promoted tweets (`isAdOrPromoted` check) to ensure clean data export.
+    *   **CSV/JSON Compatibility**: Ensure exported data handles special characters (emojis, newlines, commas) correctly by escaping fields.
+
+4.  **UI/UX Standards**:
+    *   The UI must be "Glassmorphism" style (dark, translucent, rounded) to blend with X's aesthetic.
+    *   Always include a "Stop" button to interrupt long scraping sessions.
+    *   Provide live feedback (scrolling ticker) so the user knows the script hasn't frozen during long scrolls or fetches.
+    *   Persist state where possible, or defaults to reasonable values (e.g., Fetch Profiles = ON).
+
+5.  **Version Control**:
+    *   Increment the `@version` in the userscript header and the visible version in the UI header (`vX.X.X`) with every functional change.
