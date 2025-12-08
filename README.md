@@ -19,7 +19,7 @@ A Chrome/Firefox browser extension to scrape Twitter/X mailbag threads and expor
 
 ## Installation
 
-### From Source
+### Development Setup
 
 1. Clone this repository:
 ```bash
@@ -32,25 +32,29 @@ cd mailbag-extension
 npm install
 ```
 
-3. Build the extension:
+3. Run the dev server:
 ```bash
-npm run build
+npm run dev
 ```
+
+This will watch for changes and automatically build to `.output/chrome-mv3`.
 
 4. Load the extension:
    - Open Chrome/Edge: `chrome://extensions`
    - Enable "Developer mode"
    - Click "Load unpacked"
-   - Select the `.output/chrome-mv3` folder (or `dist` folder if using a different build tool)
+   - Select the `.output/chrome-mv3` folder
 
-### Development
+The extension will automatically reload when you make changes (just refresh the Twitter page).
 
-Run the dev server:
+### Production Build (Optional)
+
+If you want to create a production build:
 ```bash
-npm run dev
+npm run build
 ```
 
-This will watch for changes and rebuild automatically.
+Then load from `.output/chrome-mv3` as described above.
 
 ## Usage
 
