@@ -1,5 +1,5 @@
 {
-  "name": "mailbag-manager",
+  "name": "threadharvester",
   "description": "Scrape Twitter/X mailbag threads and export questions to CSV/JSON",
   "private": true,
   "version": "2.0.0",
