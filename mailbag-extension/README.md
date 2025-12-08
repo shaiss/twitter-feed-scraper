@@ -1,4 +1,4 @@
-# Mailbag Manager - Browser Extension
+# ThreadHarvester - Browser Extension
 
 A Chrome/Firefox browser extension to scrape Twitter/X mailbag threads and export questions to CSV/JSON.
 
@@ -55,7 +55,7 @@ This will watch for changes and rebuild automatically.
 ## Usage
 
 1. Navigate to a Twitter/X thread (e.g., `https://x.com/NEARLegion/status/1995087163432816755`)
-2. Look for the **📦 Mailbag Manager** panel in the top-right corner
+2. Look for the **📦 ThreadHarvester** panel in the top-right corner
 3. Click **"Start Scraping"** - the script will:
    - Extract the main tweet
    - Auto-scroll to load all replies

@@ -136,7 +136,7 @@ export class ControlPanel {
       <div class="mailbag-panel-container">
         <div class="mailbag-header" id="mailbag-header">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="font-weight: 700; font-size: 16px;">📦 Mailbag Manager</span>
+            <span style="font-weight: 700; font-size: 16px;">📦 ThreadHarvester</span>
             <span style="color: #71767a; font-size: 11px; margin-top: 2px;">v2.0.0</span>
           </div>
           <div style="display: flex; gap: 8px;">

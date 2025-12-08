@@ -1,4 +1,4 @@
-# Mailbag Manager 📦
+# ThreadHarvester 📦
 
 **A powerful tool to scrape Twitter/X mailbag threads and export questions to CSV or JSON.**
 
@@ -6,7 +6,7 @@
 
 ## What is this?
 
-Mailbag Manager helps content creators and social media managers easily collect questions from "Mailbag" threads on X (formerly Twitter). Instead of copy-pasting manually, this tool scrapes the entire thread, captures user details, and exports everything into a clean spreadsheet format.
+ThreadHarvester helps content creators and social media managers easily collect questions from "Mailbag" threads on X (formerly Twitter). Instead of copy-pasting manually, this tool scrapes the entire thread, captures user details, and exports everything into a clean spreadsheet format.
 
 ## ✨ Features
 
@@ -27,7 +27,7 @@ Mailbag Manager helps content creators and social media managers easily collect 
 If you use a userscript manager like **Tampermonkey** or **Violentmonkey**:
 1.  Ensure you have the Tampermonkey extension installed.
 2.  Click to install the script: [**mailbag-scraper.user.js**](./mailbag-scraper.user.js).
-3.  Go to any Twitter thread, and you'll see the **📦 Mailbag Manager** panel.
+3.  Go to any Twitter thread, and you'll see the **📦 ThreadHarvester** panel.
 
 ### Option 2: Browser Extension (Advanced / v2.0)
 The browser extension is the modern, more robust version of the tool (v2.0+). Currently, you must build it from source to use it.

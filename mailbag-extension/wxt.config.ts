@@ -4,7 +4,7 @@ export default defineConfig({
   entrypointsDir: 'src/entrypoints',
   publicDir: 'public',
   manifest: {
-    name: 'Mailbag Manager',
+    name: 'ThreadHarvester',
     description: 'Scrape Twitter/X mailbag threads and export questions to CSV/JSON',
     version: '2.0.0',
     permissions: ['storage', 'downloads', 'tabs', 'scripting'],
