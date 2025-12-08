@@ -1,0 +1,11 @@
+# Ignore scraped data files
+mailbag-*.json
+
+# Ignore X.com log files
+x.com-*.log
+
+# Ignore logs directory
+logs/
+
+# Ignore macOS system files
+.DS_Store
