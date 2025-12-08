@@ -1,8 +1,9 @@
-# Ignore scraped data files (but allow example-output.json)
+# Ignore scraped data files (but allow example output files)
 mailbag-*.json
 
-# Exception: Allow example output file
+# Exception: Allow example output files
 !example-output.json
+!example-output.csv
 
 # Ignore X.com log files
 x.com-*.log

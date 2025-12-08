@@ -47,23 +47,27 @@ A Tampermonkey/Violentmonkey userscript to scrape Twitter/X mailbag threads and 
 
 ### CSV Format
 
-The CSV includes the following columns:
+Perfect for non-technical users! The CSV format is optimized for Google Sheets and includes the following columns:
 - `Handle` - Twitter handle (e.g., @username)
 - `Name` - Display name
 - `Text` - Full tweet/reply text
 - `Likes` - Number of likes
 - `Replies` - Number of replies
 - `Reposts` - Number of reposts/retweets
+- `Followers` - Follower count (for replies only)
+- `Bio` - User bio/profile description (for replies only)
 - `Link` - Direct link to the tweet
+
+**See [example-output.csv](./example-output.csv) for a complete CSV example.**
 
 ### JSON Format
 
-The JSON includes:
+Perfect for developers and programmatic use! The JSON includes:
 - `mainTweet`: Full details of the main mailbag post (author, text, metrics, link, timestamp)
 - `replies`: Array of all reply questions (same structure as main tweet)
 - `metadata`: Scraping metadata (total replies, timestamp, URL, scraper version)
 
-**See [example-output.json](./example-output.json) for a complete example with real data structure.**
+**See [example-output.json](./example-output.json) for a complete JSON example with full data structure.**
 
 ## Notes
 
