@@ -178,7 +178,7 @@
                                 cursor: pointer;
                                 accent-color: #1d9bf0;
                             ">
-                            <label for="mailbag-fetch-profiles" style="color: #e7e9ea; font-size: 14px; cursor: pointer; user-select: none;">Fetch Profile Details (Fixed!)</label>
+                            <label for="mailbag-fetch-profiles" style="color: #e7e9ea; font-size: 14px; cursor: pointer; user-select: none;">Fetch Profile Details</label>
                         </div>
                     </div>
 
