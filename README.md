@@ -43,7 +43,9 @@ A Tampermonkey/Violentmonkey userscript to scrape Twitter/X mailbag threads and 
    - **Export JSON**: Downloads a JSON file for Notion or other tools
    - **Copy CSV**: Copies CSV data to clipboard for quick pasting
 
-## CSV Format
+## Output Formats
+
+### CSV Format
 
 The CSV includes the following columns:
 - `Handle` - Twitter handle (e.g., @username)
@@ -54,13 +56,14 @@ The CSV includes the following columns:
 - `Reposts` - Number of reposts/retweets
 - `Link` - Direct link to the tweet
 
-## JSON Format
+### JSON Format
 
 The JSON includes:
-- `mainTweet`: Full details of the main mailbag post
-- `replies`: Array of all reply questions
-- `scrapedAt`: ISO timestamp of when data was scraped
-- `url`: URL of the thread
+- `mainTweet`: Full details of the main mailbag post (author, text, metrics, link, timestamp)
+- `replies`: Array of all reply questions (same structure as main tweet)
+- `metadata`: Scraping metadata (total replies, timestamp, URL, scraper version)
+
+**See [example-output.json](./example-output.json) for a complete example with real data structure.**
 
 ## Notes
 

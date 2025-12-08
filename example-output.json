@@ -1,0 +1,96 @@
+{
+  "mainTweet": {
+    "author": {
+      "handle": "@NEARLegion",
+      "name": "NEAR Legion"
+    },
+    "text": "📬 Mailbag Monday! Drop your questions about NEAR Protocol, blockchain development, or Web3 in general. I'll answer the best ones in this week's thread. 🧵",
+    "metrics": {
+      "likes": 142,
+      "replies": 37,
+      "reposts": 23,
+      "views": 8543
+    },
+    "link": "https://x.com/NEARLegion/status/1995087163432816755",
+    "timestamp": "2024-05-27T14:30:00.000Z"
+  },
+  "replies": [
+    {
+      "author": {
+        "handle": "@web3builder",
+        "name": "Alice Chen"
+      },
+      "text": "What are the main differences between NEAR's sharding approach and Ethereum's roadmap for sharding?",
+      "metrics": {
+        "likes": 45,
+        "replies": 3,
+        "reposts": 7,
+        "views": 1234
+      },
+      "link": "https://x.com/web3builder/status/1995087234567890123"
+    },
+    {
+      "author": {
+        "handle": "@cryptodev42",
+        "name": "Bob Martinez"
+      },
+      "text": "How does NEAR's consensus mechanism (Nightshade) ensure security while maintaining high throughput?",
+      "metrics": {
+        "likes": 28,
+        "replies": 2,
+        "reposts": 4,
+        "views": 892
+      },
+      "link": "https://x.com/cryptodev42/status/1995087345678901234"
+    },
+    {
+      "author": {
+        "handle": "@defi_enthusiast",
+        "name": "Carol Singh"
+      },
+      "text": "What's your take on cross-chain interoperability? Will NEAR support direct bridges to more L2s?",
+      "metrics": {
+        "likes": 31,
+        "replies": 1,
+        "reposts": 5,
+        "views": 1056
+      },
+      "link": "https://x.com/defi_enthusiast/status/1995087456789012345"
+    },
+    {
+      "author": {
+        "handle": "@startupfounder",
+        "name": "David Kim"
+      },
+      "text": "For someone new to NEAR development, what's the best learning path? Should I start with Rust or JavaScript SDK?",
+      "metrics": {
+        "likes": 67,
+        "replies": 8,
+        "reposts": 12,
+        "views": 2341
+      },
+      "link": "https://x.com/startupfounder/status/1995087567890123456"
+    },
+    {
+      "author": {
+        "handle": "@nft_creator",
+        "name": "Emma Rodriguez"
+      },
+      "text": "What are the gas fees like on NEAR compared to other chains? Looking to launch an NFT project.",
+      "metrics": {
+        "likes": 52,
+        "replies": 6,
+        "reposts": 9,
+        "views": 1789
+      },
+      "link": "https://x.com/nft_creator/status/1995087678901234567"
+    }
+  ],
+  "metadata": {
+    "totalReplies": 5,
+    "scrapedAt": "2024-05-27T16:45:23.456Z",
+    "url": "https://x.com/NEARLegion/status/1995087163432816755",
+    "scraperVersion": "1.0.0"
+  }
+}
+
